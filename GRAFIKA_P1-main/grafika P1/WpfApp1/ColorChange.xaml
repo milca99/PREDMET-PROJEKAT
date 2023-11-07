@@ -1,0 +1,54 @@
+﻿<Window x:Class="WpfApp1.ColorChange"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1"
+        mc:Ignorable="d"
+        Title="ColorChange" Height="450" Width="800">
+    <Grid>
+        <Label Margin="0,0,0,0">Chose color or image for entities:</Label>
+        <Label Margin="10,30,716,356">Color:</Label>
+        <Label Margin="300,30,422,352">Image:</Label>
+        <Label Margin="28,63,698,318" Content="Switch:"/>
+        <ComboBox x:Name="comboBoxSwitch" HorizontalAlignment="Left" Margin="128,63,0,0" VerticalAlignment="Top" Width="120">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Fill="{Binding Name}" Width="16" Height="16" Margin="0,2,5,2" />
+                        <TextBlock Text="{Binding Name}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <Label Margin="28,106,698,274" Content="Substation:"/>
+        <Label Margin="28,150,698,231" Content="Node:"/>
+        <ComboBox x:Name="comboBoxSub" HorizontalAlignment="Left" Margin="128,106,0,0" VerticalAlignment="Top" Width="120">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Fill="{Binding Name}" Width="16" Height="16" Margin="0,2,5,2" />
+                        <TextBlock Text="{Binding Name}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <ComboBox x:Name="comboBoxNode" HorizontalAlignment="Left" Margin="128,150,0,0" VerticalAlignment="Top" Width="120">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Fill="{Binding Name}" Width="16" Height="16" Margin="0,2,5,2" />
+                        <TextBlock Text="{Binding Name}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <Label Margin="300,63,426,318" Content="Switch:"/>
+        <Button x:Name="BrowseButtonSwitch" Content="BROWSE" Margin="418,54,256,334" Click="browseButtonSwitchClick"/>
+        <Label Margin="300,106,426,274" Content="Substation:"/>
+        <Label Margin="300,150,426,231" Content="Node:"/>
+        <Button x:Name="BrowseButtonSub" Content="BROWSE" Margin="418,99,256,291" Click="browseButtonSubClick"/>
+        <Button x:Name="BrowseButtonNode" Content="BROWSE" Margin="418,143,256,247" Click="browseButtonNodeClick"/>
+        <Button x:Name="Apply" Content="APPLY" Margin="268,218,406,168" Click="applyClick"/>
+    </Grid>
+</Window>
